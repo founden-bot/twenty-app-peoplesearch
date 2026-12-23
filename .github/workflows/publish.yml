@@ -1,0 +1,24 @@
+name: Publish
+
+# Publishes the version in package.json to npm with provenance, which shows the package was built from this repository.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: corepack enable
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, registry-url: 'https://registry.npmjs.org' }
+      - run: npm install -g npm@latest twenty@2.74.0
+      - run: yarn install --immutable
+      - run: yarn typecheck && yarn test:unit
+      - run: twenty app publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

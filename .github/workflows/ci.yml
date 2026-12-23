@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request: {}
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: corepack enable
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: yarn }
+      - run: yarn install --immutable
+      - run: yarn lint
+      - run: yarn typecheck
+      - run: yarn test:unit
+
+  # The whole app on a real Twenty server. The stand-in service answers for PeopleSearch.im, so no credits are spent.
+  on-twenty:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write # keeps the pictures of the run on the branch "screens"
+    env:
+      TWENTY_API_URL: ${{ 'http://localhost:2021' }}
+      SCREENS: ${{ github.workspace }}/../screens
+    steps:
+      - uses: actions/checkout@v4
+      - id: twenty
+        uses: twentyhq/twenty/.github/actions/spawn-twenty-app-dev-test@main
+        with: { twenty-version: latest }
+      - run: corepack enable
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: yarn }
+      - run: npm install -g twenty@2.74.0
+      - run: yarn install --immutable
+      - name: Point this copy at the stand-in service
+        run: |
+          mkdir -p "$SCREENS"
+          sed -i "s#https://peoplesearch.im/api/mcp#http://172.17.0.1:8099/#" src/lib/service.ts
+          grep -n "const ENDPOINT" src/lib/service.ts
+          nohup node ci/stub-service.mjs > "$SCREENS/stub.log" 2>&1 &
+          sleep 2 && curl -sf http://172.17.0.1:8099/
+      - name: Every run, read back from the records
+        run: set -o pipefail; yarn test 2>&1 | tee "$SCREENS/test.log"
+        env:
+          TWENTY_API_KEY: ${{ steps.twenty.outputs.api-key }}
+          KEEP_INSTALLED: 'true'
+      - name: The screens a person uses
+        if: always()
+        run: |
+          mkdir -p ../pw && cp ci/screens.mjs ../pw/ && cd ../pw && npm init -y > /dev/null && npm install playwright > /dev/null && npx playwright install --with-deps chromium > /dev/null
+          set -o pipefail; node screens.mjs 2>&1 | tee "$SCREENS/screens.log"
+        env:
+          TWENTY_API_KEY: ${{ steps.twenty.outputs.api-key }}
+      - name: Keep the pictures
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          docker logs twenty-app-dev-test 2>&1 | tail -400 > "$SCREENS/server.log" || true
+          cd "$SCREENS" && git init -q -b screens && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Pictures of run ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" screens
