@@ -21,7 +21,7 @@ People who already have an email are left alone, and nothing in your workspace i
 2. Press **Find people** at the top right.
 3. Type `head of sales`, choose 3 people and press **Find people**.
 
-The three people appear on the company with their work emails. This takes 3 credits, and 1 more for each email found. A new account starts with 10 credits.
+The three people appear on the company, with the work emails we find. This takes 3 credits, and 1 more for each email found. A new account starts with 10 credits.
 
 ## In a workflow
 
