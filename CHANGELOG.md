@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- The guide says where the button is when a company opens beside the list.
+
 ## 1.0.0
 
 - Find the work emails of the people you ticked.

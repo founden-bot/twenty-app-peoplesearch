@@ -5,7 +5,7 @@ import { buyLink } from 'src/lib/people';
  * refunds and refusals are the service's. The workspace's API key is the account that pays.
  */
 const ENDPOINT = 'https://peoplesearch.im/api/mcp';
-const CLIENT = { name: 'peoplesearch-twenty', version: '1.0.0' };
+const CLIENT = { name: 'peoplesearch-twenty', version: '1.0.1' };
 
 export type Answer<T> = { data: T | null; refused: boolean; buyUrl?: string };
 

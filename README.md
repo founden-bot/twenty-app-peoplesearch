@@ -18,7 +18,7 @@ People who already have an email are left alone, and nothing in your workspace i
 ## Try it
 
 1. Open **Companies** and open one that has a website.
-2. Press **Find people** at the top right.
+2. Press **Find people**, at the top right or, when the company opens beside the list, at the bottom of the side panel.
 3. Type `head of sales`, choose 3 people and press **Find people**.
 
 The three people appear on the company, with the work emails we find. This takes 3 credits, and 1 more for each email found. A new account starts with 10 credits.
