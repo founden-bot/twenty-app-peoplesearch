@@ -1,0 +1,31 @@
+console: Failed to load resource: the server responded with a status of 404 ()
+console: Failed to load resource: the server responded with a status of 404 ()
+console: Failed to load resource: the server responded with a status of 404 ()
+console: Failed to load resource: the server responded with a status of 404 ()
+console: Failed to load resource: the server responded with a status of 404 ()
+picture 1 people http://localhost:2021/objects/people
+picture 2 people-ticked http://localhost:2021/objects/people
+picture 3 people-confirm http://localhost:2021/objects/people
+picture 4 people-working http://localhost:2021/objects/people
+picture 5 people-found http://localhost:2021/objects/people
+console: Failed to load resource: the server responded with a status of 404 ()
+picture 6 person http://localhost:2021/objects/people?panel=%2Fobject%2Fperson%2Fbf1585f9-55d5-4ade-9649-17b7efef3e7d
+console: Failed to load resource: the server responded with a status of 404 ()
+picture 7 company http://localhost:2021/object/company/ef9ba74a-f686-49d0-b48b-5e42b20d5237
+picture 8 panel http://localhost:2021/object/company/ef9ba74a-f686-49d0-b48b-5e42b20d5237
+picture 9 panel-filled http://localhost:2021/object/company/ef9ba74a-f686-49d0-b48b-5e42b20d5237
+picture 10 panel-added http://localhost:2021/object/company/ef9ba74a-f686-49d0-b48b-5e42b20d5237
+picture 11 panel-emails http://localhost:2021/object/company/ef9ba74a-f686-49d0-b48b-5e42b20d5237
+name opens http://localhost:2021/object/person/a44a020e-4112-41fe-8955-93ffba331b6a
+console: Failed to load resource: the server responded with a status of 404 ()
+picture 12 company-filled http://localhost:2021/object/company/ef9ba74a-f686-49d0-b48b-5e42b20d5237
+console: Failed to load resource: the server responded with a status of 404 ()
+picture 13 phone http://localhost:2021/object/company/ef9ba74a-f686-49d0-b48b-5e42b20d5237
+console: Failed to load resource: the server responded with a status of 404 ()
+console: Failed to load resource: the server responded with a status of 404 ()
+picture 14 dark-nobody-found http://localhost:2021/object/company/8901a009-4dd3-41aa-a86e-6bbb835164aa
+picture 15 settings-apps http://localhost:2021/settings/applications
+picture 16 settings-app http://localhost:2021/settings/applications/00a93497-bc9e-4a1d-a252-2be9594b40ae
+console: Failed to load resource: the server responded with a status of 404 ()
+picture 17 dark-no-credits http://localhost:2021/object/company/794ef455-66f1-490c-bf53-de61fb44dd22
+picture 18 dark-nobody-long-name http://localhost:2021/object/company/794ef455-66f1-490c-bf53-de61fb44dd22
